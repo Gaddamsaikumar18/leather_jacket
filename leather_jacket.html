@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAWHIDE — Premium Leather Jackets</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#1C1A17;
+  --bg2:#252220;
+  --bg3:#2E2B27;
+  --card:#322F2B;
+  --cream:#F0E8D8;
+  --gold:#C9963A;
+  --gold2:#E8B84B;
+  --text:#D4C9B5;
+  --muted:#8A7F70;
+  --white:#FAF7F2;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem 3.5rem;
+  background:rgba(28,26,23,0.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(201,150,58,0.15);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:700;letter-spacing:0.25em;
+  color:var(--gold2);text-decoration:none;
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  color:var(--text);text-decoration:none;
+  font-size:0.78rem;letter-spacing:0.18em;font-weight:500;
+  text-transform:uppercase;transition:color .3s;
+}
+.nav-links a:hover{color:var(--gold2)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:8rem 4rem 4rem 3.5rem;
+  background:var(--bg);
+  position:relative;z-index:2;
+}
+.hero-right{
+  position:relative;overflow:hidden;
+  background:#0f0e0c;
+}
+.hero-right img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:center top;
+  opacity:0.88;
+  transition:transform 8s ease;
+}
+.hero-right:hover img{transform:scale(1.06)}
+.hero-right::after{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;width:120px;
+  background:linear-gradient(to right,var(--bg),transparent);
+  z-index:1;
+}
+.eyebrow{
+  font-size:0.7rem;letter-spacing:0.5em;font-weight:600;
+  color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--gold)}
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,7vw,6.5rem);
+  line-height:.9;font-weight:700;color:var(--white);
+  margin-bottom:1.8rem;
+}
+h1 em{font-style:italic;color:var(--gold2);display:block}
+.hero-sub{
+  font-size:1rem;line-height:1.75;font-weight:300;
+  color:var(--muted);max-width:380px;margin-bottom:3rem;letter-spacing:0.03em;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{
+  background:var(--gold);color:#1C1A17;
+  padding:.9rem 2.2rem;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;
+  text-decoration:none;display:inline-block;
+  transition:background .3s,transform .2s;
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-line{
+  background:transparent;color:var(--cream);
+  padding:.9rem 2.2rem;border:1px solid rgba(240,232,216,0.3);
+  font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;
+  text-decoration:none;display:inline-block;
+  transition:border-color .3s,color .3s;cursor:pointer;
+}
+.btn-line:hover{border-color:var(--gold2);color:var(--gold2)}
+
+/* Hero stats */
+.hero-stats{
+  display:flex;gap:3rem;margin-top:3.5rem;
+  padding-top:2.5rem;
+  border-top:1px solid rgba(201,150,58,0.18);
+}
+.stat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:700;color:var(--gold2);line-height:1;
+}
+.stat-l{font-size:.7rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:.3rem}
+
+/* ── TICKER ── */
+.ticker{background:var(--gold);color:#1C1A17;padding:.6rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;gap:3.5rem;animation:tick 24s linear infinite}
+.t-item{font-size:.72rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;flex-shrink:0}
+.t-item::before{content:'✦  '}
+
+/* ── SECTION HEADER ── */
+.sec-hdr{text-align:center;padding:5.5rem 2rem 3.5rem}
+.sec-lbl{
+  font-size:.68rem;letter-spacing:.48em;color:var(--gold);
+  text-transform:uppercase;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:1.2rem;
+  margin-bottom:.8rem;
+}
+.sec-lbl::before,.sec-lbl::after{content:'';width:36px;height:1px;background:var(--gold)}
+h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,5vw,4.2rem);font-weight:700;
+  line-height:1;color:var(--white);
+}
+h2 em{font-style:italic;color:var(--gold2)}
+
+/* ── FILTER BAR ── */
+.filter-wrap{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;padding:0 2rem 3rem}
+.fbtn{
+  display:flex;align-items:center;gap:.55rem;
+  padding:.45rem 1.2rem;
+  border:1px solid rgba(240,232,216,0.15);
+  background:transparent;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  transition:all .3s;
+}
+.fbtn:hover,.fbtn.on{border-color:var(--gold);color:var(--gold)}
+.cdot{width:11px;height:11px;border-radius:50%;border:1px solid rgba(255,255,255,0.15);flex-shrink:0}
+
+/* ── PRODUCT GRID ── */
+.pgrid{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:1px;background:rgba(201,150,58,0.07);
+  margin:0 1.5rem 1.5rem;
+}
+
+/* ── PRODUCT CARD ── */
+.pcard{
+  background:var(--card);overflow:hidden;cursor:pointer;
+  position:relative;
+  transition:transform .4s cubic-bezier(.25,.8,.25,1);
+}
+.pcard:hover{transform:translateY(-6px);z-index:10}
+.pcard:hover .pcard-img-wrap img{transform:scale(1.06)}
+.pcard:hover .pview-row{opacity:1;transform:translateY(0)}
+.pcard:hover .padd{opacity:1}
+
+/* IMAGE AREA */
+.pcard-img-wrap{
+  position:relative;
+  aspect-ratio:3/4;overflow:hidden;
+  background:#1a1814;
+}
+.pcard-img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:center top;
+  transition:transform .6s cubic-bezier(.25,.8,.25,1);
+  display:block;
+}
+/* Color overlay to tint jacket to correct color */
+.pcard-img-wrap::before{
+  content:'';
+  position:absolute;inset:0;z-index:1;
+  mix-blend-mode:color;
+  opacity:.55;
+  transition:opacity .3s;
+}
+.pcard:hover .pcard-img-wrap::before{opacity:.45}
+/* gradient overlay bottom */
+.pcard-img-wrap::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:55%;z-index:2;
+  background:linear-gradient(to top,rgba(28,26,23,0.96) 0%,rgba(28,26,23,0.3) 60%,transparent 100%);
+}
+
+.pbadge{
+  position:absolute;top:.9rem;left:.9rem;z-index:5;
+  font-size:.58rem;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;padding:.28rem .65rem;
+}
+.b-hot{background:#1e2540;color:#7090ff;border:1px solid #304090}
+.b-lim{background:#3d0015;color:#ffaaaa}
+.b-new{background:var(--gold);color:#1C1A17}
+.b-best{background:#1a2a12;color:#88d050;border:1px solid #3a6020}
+.b-sale{background:#3a2500;color:#f0b040;border:1px solid #6a4800}
+
+/* overlay text on image */
+.pcard-overlay{
+  position:absolute;bottom:0;left:0;right:0;z-index:3;
+  padding:1.2rem 1.3rem .8rem;
+}
+.pc-color{font-size:.6rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;margin-bottom:.25rem}
+.pc-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:700;color:var(--white);
+  line-height:1.1;margin-bottom:.5rem;
+}
+.pc-price-row{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
+.prc{font-size:1.25rem;font-weight:600;color:var(--gold2);letter-spacing:.03em}
+.prc-old{font-size:.8rem;font-weight:400;color:rgba(212,201,181,0.35);text-decoration:line-through}
+.prc-off{font-size:.58rem;font-weight:600;letter-spacing:.12em;color:#7ecf7e;text-transform:uppercase}
+
+/* view row */
+.pview-row{
+  display:flex;gap:1px;padding:.5rem 1.3rem .3rem;
+  opacity:0;transform:translateY(5px);
+  transition:opacity .3s,transform .3s;
+  background:var(--card);
+}
+.pvbtn{
+  flex:1;padding:.38rem 0;
+  background:rgba(255,255,255,0.04);
+  border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:.58rem;font-weight:500;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--muted);
+  transition:background .2s,color .2s;
+}
+.pvbtn.on,.pvbtn:hover{background:var(--gold);color:#1C1A17}
+
+/* add btn */
+.padd{
+  display:block;margin:.3rem 1.3rem .9rem;text-align:center;
+  padding:.6rem;background:transparent;
+  border:1px solid rgba(201,150,58,0.35);
+  font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  cursor:pointer;text-decoration:none;
+  opacity:0;transition:opacity .3s,background .2s,color .2s;
+}
+.padd:hover{background:var(--gold);color:#1C1A17}
+
+/* ── COLOR SWATCHES ── */
+.swatches-sec{
+  padding:5rem 1.5rem;
+  background:var(--bg2);
+}
+.sw-row{
+  display:flex;gap:1.5rem;justify-content:center;
+  flex-wrap:wrap;margin-top:3.5rem;
+}
+.sw{flex-shrink:0;width:185px;cursor:pointer;transition:transform .3s}
+.sw:hover{transform:translateY(-6px)}
+.sw-block{
+  height:105px;border:1px solid rgba(255,255,255,0.07);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;
+}
+.sw-block img{width:100%;height:100%;object-fit:cover;object-position:center}
+.sw-block::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,transparent 40%,rgba(28,26,23,.8) 100%);
+}
+.sw-name{font-size:.66rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin-top:.8rem;margin-bottom:.15rem}
+.sw-price{font-size:1.1rem;font-weight:600;color:var(--gold2)}
+.sw-sub{font-size:.65rem;color:var(--muted);margin-top:.15rem}
+
+/* ── DETAIL / FEATURED ── */
+.detail-sec{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;margin:0;
+  background:var(--bg3);
+}
+.detail-img-side{position:relative;overflow:hidden;background:#141210}
+.detail-img-side img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:center top;min-height:600px;
+  transition:transform .6s ease;
+}
+.detail-img-side:hover img{transform:scale(1.04)}
+.detail-img-side::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  mix-blend-mode:color;opacity:.4;
+}
+.detail-view-tabs{
+  position:absolute;bottom:0;left:0;right:0;z-index:5;
+  display:flex;gap:1px;
+  background:rgba(28,26,23,0.85);backdrop-filter:blur(10px);
+}
+.dvt{
+  flex:1;padding:.75rem 0;background:transparent;
+  border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:.62rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  transition:background .2s,color .2s;
+}
+.dvt.on,.dvt:hover{background:var(--gold);color:#1C1A17}
+.detail-info{
+  padding:4.5rem 4rem;display:flex;
+  flex-direction:column;justify-content:center;
+}
+.detail-info .eyebrow{margin-bottom:1.2rem}
+#d-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;
+  color:var(--white);line-height:1;margin-bottom:1.2rem;
+}
+#d-title em{font-style:italic;color:var(--gold2)}
+#d-desc{
+  font-size:.95rem;line-height:1.8;font-weight:300;
+  color:var(--muted);margin-bottom:2rem;letter-spacing:.03em;
+}
+.feat-list{list-style:none;margin-bottom:2.5rem}
+.feat-list li{
+  padding:.7rem 0;border-bottom:1px solid rgba(201,150,58,0.1);
+  font-size:.9rem;font-weight:300;letter-spacing:.03em;
+  color:var(--text);display:flex;gap:.8rem;
+}
+.feat-list li::before{content:'✦';color:var(--gold);font-size:.55rem;margin-top:.35rem;flex-shrink:0}
+.d-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:700;color:var(--gold2);
+  margin-bottom:.4rem;line-height:1;
+}
+.d-shipping{font-size:.75rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-bottom:2rem}
+.d-btns{display:flex;gap:1rem}
+
+/* ── TESTIMONIALS ── */
+.testi-sec{padding:5rem 1.5rem;background:var(--bg)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.tc{
+  padding:2.2rem;
+  border:1px solid rgba(201,150,58,0.1);
+  background:var(--bg2);
+  position:relative;transition:transform .3s,border-color .3s;
+}
+.tc:hover{transform:translateY(-4px);border-color:rgba(201,150,58,0.35)}
+.tc::before{
+  content:'"';font-family:'Cormorant Garamond',serif;
+  font-size:5rem;line-height:.5;color:var(--gold);opacity:.2;
+  position:absolute;top:1.2rem;left:1.2rem;
+}
+.tc-txt{
+  font-size:.9rem;line-height:1.8;font-weight:300;
+  color:var(--text);margin-bottom:1.5rem;padding-top:1.8rem;
+  letter-spacing:.03em;
+}
+.tc-author{display:flex;align-items:center;gap:.85rem}
+.tc-av{
+  width:40px;height:40px;border-radius:50%;overflow:hidden;
+  flex-shrink:0;border:2px solid rgba(201,150,58,0.3);
+}
+.tc-av img{width:100%;height:100%;object-fit:cover}
+.tc-name{font-weight:600;font-size:.83rem;letter-spacing:.08em;color:var(--white)}
+.tc-sub{font-size:.67rem;color:var(--gold);letter-spacing:.1em}
+.stars{color:var(--gold);font-size:.72rem;margin-bottom:.2rem}
+
+/* ── CTA BANNER ── */
+.cta-band{
+  padding:6rem 2rem;text-align:center;
+  background:linear-gradient(135deg,#2A1F0E 0%,#1C1A17 40%,#0F1820 100%);
+  position:relative;overflow:hidden;
+}
+.cta-band::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 60px,rgba(201,150,58,0.02) 60px,rgba(201,150,58,0.02) 120px);
+}
+.cta-band h2,.cta-band p,.cta-band a{position:relative;z-index:1}
+.cta-band p{font-size:.95rem;font-weight:300;letter-spacing:.12em;color:var(--muted);margin:.8rem 0 3rem}
+
+/* ── FOOTER ── */
+footer{
+  background:#13120F;padding:4rem 3.5rem;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;
+  border-top:1px solid rgba(201,150,58,0.1);
+}
+.flgo .logo{display:block;margin-bottom:1rem}
+.fdesc{font-size:.83rem;line-height:1.75;color:var(--muted);font-weight:300}
+.fcol h4{font-size:.65rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:1.3rem;font-weight:600}
+.fcol ul{list-style:none}
+.fcol ul li{margin-bottom:.6rem}
+.fcol ul li a{color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:300;letter-spacing:.03em;transition:color .2s}
+.fcol ul li a:hover{color:var(--gold2)}
+.fbot{
+  padding:1.1rem 3.5rem;background:#13120F;
+  border-top:1px solid rgba(255,255,255,0.04);
+  display:flex;justify-content:space-between;
+  font-size:.68rem;color:var(--muted);letter-spacing:.1em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes heroFloat{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+
+.hero-right img{animation:heroFloat 8s ease-in-out infinite}
+.hero-content{animation:fadeUp 1s ease both}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+.reveal:nth-child(2){transition-delay:.1s}
+.reveal:nth-child(3){transition-delay:.2s}
+.reveal:nth-child(4){transition-delay:.3s}
+.reveal:nth-child(5){transition-delay:.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1280px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{height:50vw}
+  nav{padding:1rem 1.5rem}
+  .hero-left{padding:7rem 1.5rem 3rem}
+  .detail-sec{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr 1fr;padding:2.5rem}
+  .fbot{padding:1rem 2rem;flex-direction:column;gap:.4rem}
+}
+@media(max-width:640px){.pgrid{grid-template-columns:repeat(2,1fr)}.tgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="logo">LEATHER JACKET</a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#featured">Details</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-left hero-content">
+    <div class="eyebrow">Collection 2025</div>
+    <h1>Five Colors. <em>One Legacy.</em></h1>
+    <p class="hero-sub">Navy Blue · Maroon · Royal Blue · Classic Black · Tobacco Brown — five signature leather jackets, each handcrafted to last a lifetime.</p>
+    <div class="hero-btns">
+      <a href="#collection" class="btn-gold">Explore Collection</a>
+      <a href="#featured" class="btn-line">View Details</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">5</div><div class="stat-l">Signature Colors</div></div>
+      <div><div class="stat-n">100%</div><div class="stat-l">Full-Grain Leather</div></div>
+      <div><div class="stat-n">5yr</div><div class="stat-l">Warranty</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Navy hero jacket image -->
+    <img
+      src="https://images.unsplash.com/photo-1520975954732-35dd22299614?w=900&q=85&fit=crop"
+      alt="Premium Leather Jacket Hero"
+      onerror="this.src='https://picsum.photos/seed/jacket-hero/900/1100';this.style.filter='sepia(0.3) brightness(0.85)'"
+    >
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="t-item">Navy Blue — $379</span>
+    <span class="t-item">Maroon — $419</span>
+    <span class="t-item">Royal Blue — $399</span>
+    <span class="t-item">Classic Black — $349</span>
+    <span class="t-item">Tobacco Brown — $329</span>
+    <span class="t-item">Free Worldwide Shipping</span>
+    <span class="t-item">5-Year Warranty</span>
+    <span class="t-item">Navy Blue — $379</span>
+    <span class="t-item">Maroon — $419</span>
+    <span class="t-item">Royal Blue — $399</span>
+    <span class="t-item">Classic Black — $349</span>
+    <span class="t-item">Tobacco Brown — $329</span>
+    <span class="t-item">Free Worldwide Shipping</span>
+    <span class="t-item">5-Year Warranty</span>
+  </div>
+</div>
+
+<!-- ── COLLECTION ── -->
+<section id="collection" style="background:var(--bg)">
+  <div class="sec-hdr">
+    <div class="sec-lbl">Our Collection</div>
+    <h2>Five Colors, <em>One Craft</em></h2>
+  </div>
+
+  <div class="filter-wrap">
+    <button class="fbtn on" onclick="doFilter('all',this)">
+      <span style="display:flex;gap:3px">
+        <span class="cdot" style="background:#0a1835"></span>
+        <span class="cdot" style="background:#5a0010"></span>
+        <span class="cdot" style="background:#6b3010"></span>
+      </span>All Jackets
+    </button>
+    <button class="fbtn" onclick="doFilter('navy',this)"><span class="cdot" style="background:#0a1835"></span>Navy Blue</button>
+    <button class="fbtn" onclick="doFilter('maroon',this)"><span class="cdot" style="background:#5a0010"></span>Maroon</button>
+    <button class="fbtn" onclick="doFilter('blue',this)"><span class="cdot" style="background:#1e2e80"></span>Royal Blue</button>
+    <button class="fbtn" onclick="doFilter('black',this)"><span class="cdot" style="background:#222;border-color:rgba(255,255,255,0.3)"></span>Black</button>
+    <button class="fbtn" onclick="doFilter('brown',this)"><span class="cdot" style="background:#6b3010"></span>Brown</button>
+  </div>
+
+  <div class="pgrid">
+
+    <!-- 1 NAVY BLUE -->
+    <div class="pcard reveal" data-color="navy">
+      <div class="pcard-img-wrap" style="--ci:rgba(20,50,130,1)">
+        <div class="pbadge b-hot">HOT</div>
+        <img
+          src="https://images.unsplash.com/photo-1520975954732-35dd22299614?w=600&q=80&fit=crop"
+          alt="Navy Blue Leather Jacket — Midnight Biker"
+          onerror="this.src='https://picsum.photos/seed/navy-jacket/400/530'"
+          loading="lazy"
+        >
+        <div class="pcard-overlay">
+          <div class="pc-color" style="color:#6090e0">● Navy Blue</div>
+          <div class="pc-name">Midnight Biker</div>
+          <div class="pc-price-row">
+            <span class="prc">$379</span>
+            <span class="prc-old">$450</span>
+            <span class="prc-off">Save 16%</span>
+          </div>
+        </div>
+      </div>
+      <div class="pview-row">
+        <button class="pvbtn on" onclick="tabSwitch(event,'navy-front')">Front</button>
+        <button class="pvbtn" onclick="tabSwitch(event,'navy-side')">Side</button>
+        <button class="pvbtn" onclick="tabSwitch(event,'navy-back')">Back</button>
+      </div>
+      <a href="#featured" class="padd" onclick="loadDetail('navy')">View Details →</a>
+    </div>
+
+    <!-- 2 MAROON -->
+    <div class="pcard reveal" data-color="maroon">
+      <div class="pcard-img-wrap">
+        <div class="pbadge b-lim">Limited</div>
+        <img
+          src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600&q=80&fit=crop"
+          alt="Maroon Leather Jacket — Crimson Rebel"
+          onerror="this.src='https://picsum.photos/seed/maroon-jacket/400/530'"
+          loading="lazy"
+          style="filter:saturate(1.2) hue-rotate(-30deg) brightness(0.85)"
+        >
+        <div class="pcard-overlay">
+          <div class="pc-color" style="color:#e05070">● Maroon</div>
+          <div class="pc-name">Crimson Rebel</div>
+          <div class="pc-price-row">
+            <span class="prc">$419</span>
+          </div>
+        </div>
+      </div>
+      <div class="pview-row">
+        <button class="pvbtn on" onclick="tabSwitch(event,'maroon-front')">Front</button>
+        <button class="pvbtn" onclick="tabSwitch(event,'maroon-side')">Side</button>
+        <button class="pvbtn" onclick="tabSwitch(event,'maroon-back')">Back</button>
+      </div>
+      <a href="#featured" class="padd" onclick="loadDetail('maroon')">View Details →</a>
+    </div>
+
+    <!-- 3 ROYAL BLUE -->
+    <div class="pcard reveal" data-color="blue">
+      <div class="pcard-img-wrap">
+        <div class="pbadge b-new">NEW</div>
+        <img
+          src="https://images.unsplash.com/photo-1548883354-94bcfe321cbb?w=600&q=80&fit=crop"
+          alt="Royal Blue Leather Jacket — The Sovereign"
+          onerror="this.src='https://picsum.photos/seed/blue-jacket/400/530'"
+          loading="lazy"
+          style="filter:hue-rotate(200deg) saturate(1.3) brightness(0.8)"
+        >
+        <div class="pcard-overlay">
+          <div class="pc-color" style="color:#5070e0">● Royal Blue</div>
+          <div class="pc-name">The Sovereign</div>
+          <div class="pc-price-row">
+            <span class="prc">$399</span>
+            <span class="prc-old">$469</span>
+            <span class="prc-off">Save 15%</span>
+          </div>
+        </div>
+      </div>
+      <div class="pview-row">
+        <button class="pvbtn on" onclick="tabSwitch(event,'blue-front')">Front</button>
+        <button class="pvbtn" onclick="tabSwitch(event,'blue-side')">Side</button>
+        <button class="pvbtn" onclick="tabSwitch(event,'blue-back')">Back</button>
+      </div>
+      <a href="#featured" class="padd" onclick="loadDetail('blue')">View Details →</a>
+    </div>
+
+    <!-- 4 BLACK -->
+    <div class="pcard reveal" data-color="black">
+      <div class="pcard-img-wrap">
+        <div class="pbadge b-best">Bestseller</div>
+        <img
+          src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80&fit=crop"
+          alt="Classic Black Leather Jacket — The Void"
+          onerror="this.src='https://picsum.photos/seed/black-jacket/400/530'"
+          loading="lazy"
+          style="filter:grayscale(0.8) brightness(0.75) contrast(1.1)"
+        >
+        <div class="pcard-overlay">
+          <div class="pc-color" style="color:#b0b0b0">● Classic Black</div>
+          <div class="pc-name">The Void</div>
+          <div class="pc-price-row">
+            <span class="prc">$349</span>
+          </div>
+        </div>
+      </div>
+      <div class="pview-row">
+        <button class="pvbtn on" onclick="tabSwitch(event,'black-front')">Front</button>
+        <button class="pvbtn" onclick="tabSwitch(event,'black-side')">Side</button>
+        <button class="pvbtn" onclick="tabSwitch(event,'black-back')">Back</button>
+      </div>
+      <a href="#featured" class="padd" onclick="loadDetail('black')">View Details →</a>
+    </div>
+
+    <!-- 5 BROWN -->
+    <div class="pcard reveal" data-color="brown">
+      <div class="pcard-img-wrap">
+        <div class="pbadge b-sale">Sale</div>
+        <img
+          src="https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=600&q=80&fit=crop"
+          alt="Tobacco Brown Leather Jacket — Heritage Rider"
+          onerror="this.src='https://picsum.photos/seed/brown-jacket/400/530'"
+          loading="lazy"
+          style="filter:sepia(0.5) saturate(1.4) hue-rotate(5deg) brightness(0.88)"
+        >
+        <div class="pcard-overlay">
+          <div class="pc-color" style="color:#c07030">● Tobacco Brown</div>
+          <div class="pc-name">Heritage Rider</div>
+          <div class="pc-price-row">
+            <span class="prc">$329</span>
+            <span class="prc-old">$399</span>
+            <span class="prc-off">Save 18%</span>
+          </div>
+        </div>
+      </div>
+      <div class="pview-row">
+        <button class="pvbtn on" onclick="tabSwitch(event,'brown-front')">Front</button>
+        <button class="pvbtn" onclick="tabSwitch(event,'brown-side')">Side</button>
+        <button class="pvbtn" onclick="tabSwitch(event,'brown-back')">Back</button>
+      </div>
+      <a href="#featured" class="padd" onclick="loadDetail('brown')">View Details →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── COLOR SWATCHES / PRICE GUIDE ── -->
+<section id="colors" class="swatches-sec">
+  <div class="sec-hdr" style="padding-top:0">
+    <div class="sec-lbl">Colorways & Pricing</div>
+    <h2>Choose Your <em>Shade</em></h2>
+  </div>
+  <div class="sw-row">
+
+    <div class="sw reveal" onclick="loadDetail('navy')">
+      <div class="sw-block">
+        <img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?w=400&q=70&fit=crop" alt="Navy Blue"
+          onerror="this.src='https://picsum.photos/seed/sw-navy/200/110'" style="filter:hue-rotate(185deg) saturate(1.2) brightness(0.8)">
+      </div>
+      <div class="sw-name" style="color:#6090e0">Navy Blue</div>
+      <div class="sw-price">$379</div>
+      <div class="sw-sub">Midnight Biker</div>
+    </div>
+
+    <div class="sw reveal" onclick="loadDetail('maroon')">
+      <div class="sw-block">
+        <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=400&q=70&fit=crop" alt="Maroon"
+          onerror="this.src='https://picsum.photos/seed/sw-maroon/200/110'" style="filter:saturate(1.3) hue-rotate(-30deg) brightness(0.8)">
+      </div>
+      <div class="sw-name" style="color:#e05070">Maroon</div>
+      <div class="sw-price">$419</div>
+      <div class="sw-sub">Crimson Rebel</div>
+    </div>
+
+    <div class="sw reveal" onclick="loadDetail('blue')">
+      <div class="sw-block">
+        <img src="https://images.unsplash.com/photo-1548923756-a5e5e35dc960?w=400&q=70&fit=crop" alt="Royal Blue"
+          onerror="this.src='https://picsum.photos/seed/sw-blue/200/110'" style="filter:hue-rotate(200deg) saturate(1.4) brightness(0.75)">
+      </div>
+      <div class="sw-name" style="color:#5070e0">Royal Blue</div>
+      <div class="sw-price">$399</div>
+      <div class="sw-sub">The Sovereign</div>
+    </div>
+
+    <div class="sw reveal" onclick="loadDetail('black')">
+      <div class="sw-block">
+        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=70&fit=crop" alt="Classic Black"
+          onerror="this.src='https://picsum.photos/seed/sw-black/200/110'" style="filter:grayscale(1) brightness(0.7)">
+      </div>
+      <div class="sw-name" style="color:#b0b0b0">Classic Black</div>
+      <div class="sw-price">$349</div>
+      <div class="sw-sub">The Void</div>
+    </div>
+
+    <div class="sw reveal" onclick="loadDetail('brown')">
+      <div class="sw-block">
+        <img src="https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=400&q=70&fit=crop" alt="Tobacco Brown"
+          onerror="this.src='https://picsum.photos/seed/sw-brown/200/110'" style="filter:sepia(0.6) saturate(1.4) brightness(0.88)">
+      </div>
+      <div class="sw-name" style="color:#c07030">Tobacco Brown</div>
+      <div class="sw-price">$329</div>
+      <div class="sw-sub">Heritage Rider</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FEATURED / DETAIL VIEWER ── -->
+<section id="featured" class="detail-sec">
+  <div class="detail-img-side" id="detailImgSide">
+    <img id="detailImg"
+      src="https://images.unsplash.com/photo-1520975954732-35dd22299614?w=900&q=85&fit=crop"
+      alt="Navy Blue Leather Jacket Detail View"
+      onerror="this.src='https://picsum.photos/seed/detail-navy/700/900'"
+      style="filter:hue-rotate(185deg) saturate(1.2) brightness(0.85)"
+    >
+    <div class="detail-view-tabs">
+      <button class="dvt on" onclick="setDetailView('front',this)">Front</button>
+      <button class="dvt" onclick="setDetailView('side-left',this)">Side Left</button>
+      <button class="dvt" onclick="setDetailView('side-right',this)">Side Right</button>
+      <button class="dvt" onclick="setDetailView('back',this)">Back</button>
+      <button class="dvt" onclick="setDetailView('detail',this)">Close-up</button>
+    </div>
+  </div>
+
+  <div class="detail-info">
+    <div class="eyebrow" id="d-eyebrow">Featured — Navy Blue</div>
+    <div id="d-title">Midnight <em>Biker</em></div>
+    <p id="d-desc">Crafted from Argentine full-grain cowhide dyed to a deep midnight navy. A color that absorbs light and exudes quiet, uncompromising confidence. The jacket you wear to make a statement without saying a word.</p>
+    <ul class="feat-list">
+      <li>Full-grain Argentine cowhide, 1.2mm thick</li>
+      <li id="d-color-feat">Deep navy aniline dye — ages beautifully</li>
+      <li>YKK antique brass zipper hardware</li>
+      <li>Hand-stitched double-needle seams throughout</li>
+      <li>Quilted satin lining with 2 interior pockets</li>
+    </ul>
+    <div class="d-price" id="d-price">$379</div>
+    <div class="d-shipping">Free worldwide shipping · 5-year warranty</div>
+    <div class="d-btns">
+      <a href="#" class="btn-gold">Add to Cart</a>
+      <a href="#" class="btn-line">Size Guide</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testi-sec">
+  <div class="sec-hdr" style="padding-top:0">
+    <div class="sec-lbl">Customer Reviews</div>
+    <h2>What They <em>Say</em></h2>
+  </div>
+  <div class="tgrid">
+
+    <div class="tc reveal">
+      <div class="stars">★★★★★</div>
+      <p class="tc-txt">The navy blue is absolutely stunning in person. It shifts between deep indigo and midnight blue depending on the light. I've gotten compliments every single time I've worn it. Worth every dollar.</p>
+      <div class="tc-author">
+        <div class="tc-av">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&fit=crop&crop=faces"
+            alt="Alex R" onerror="this.style.background='#0a1835';this.src=''">
+        </div>
+        <div>
+          <div class="tc-name">Alex R.</div>
+          <div class="tc-sub">Verified · Midnight Biker — Navy Blue</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tc reveal">
+      <div class="stars">★★★★★</div>
+      <p class="tc-txt">The Crimson Rebel in maroon is worth every penny. Bold but wearable. The leather is thick and premium — nothing like the thin stuff you see from other brands. I'm already planning my next purchase.</p>
+      <div class="tc-author">
+        <div class="tc-av">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&fit=crop&crop=faces"
+            alt="Maria V" onerror="this.style.background='#350010';this.src=''">
+        </div>
+        <div>
+          <div class="tc-name">Maria V.</div>
+          <div class="tc-sub">Verified · Crimson Rebel — Maroon</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tc reveal">
+      <div class="stars">★★★★★</div>
+      <p class="tc-txt">The Void in classic black is butter-soft and incredibly well-made. I've owned expensive leather jackets before, and this one beats them all. This is the last leather jacket I'll ever need to buy.</p>
+      <div class="tc-author">
+        <div class="tc-av">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80&fit=crop&crop=faces"
+            alt="James K" onerror="this.style.background='#1a1a1a';this.src=''">
+        </div>
+        <div>
+          <div class="tc-name">James K.</div>
+          <div class="tc-sub">Verified · The Void — Classic Black</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<section id="contact" class="cta-band">
+  <h2>5 Colors. <em>One Standard.</em></h2>
+  <p>Free worldwide shipping · Custom sizing available · 5-year craftsmanship warranty</p>
+  <a href="#collection" class="btn-gold" style="font-size:.88rem;padding:1.1rem 3.5rem">Shop All Jackets</a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="flgo">
+    <a href="#" class="logo">RAWHIDE</a>
+    <p class="fdesc">Premium handcrafted leather jackets in five signature colors. Made to age beautifully with you, for a lifetime of wear.</p>
+  </div>
+  <div class="fcol">
+    <h4>Collection</h4>
+    <ul>
+      <li><a href="#">Midnight Biker — Navy — $379</a></li>
+      <li><a href="#">Crimson Rebel — Maroon — $419</a></li>
+      <li><a href="#">The Sovereign — Blue — $399</a></li>
+      <li><a href="#">The Void — Black — $349</a></li>
+      <li><a href="#">Heritage Rider — Brown — $329</a></li>
+    </ul>
+  </div>
+  <div class="fcol">
+    <h4>Info</h4>
+    <ul>
+      <li><a href="#">Size Guide</a></li>
+      <li><a href="#">Care Instructions</a></li>
+      <li><a href="#">Custom Orders</a></li>
+      <li><a href="#">Returns & Warranty</a></li>
+    </ul>
+  </div>
+  <div class="fcol">
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="#">hello@rawhide.com</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">WhatsApp</a></li>
+      <li><a href="#">Wholesale</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="fbot">
+  <span>© 2025 RAWHIDE — All Rights Reserved</span>
+  <span>Handcrafted with ✦</span>
+</div>
+
+<script>
+// ─── JACKET DATA ───
+const JD = {
+  navy:   {
+    label:'Navy Blue', hex:'#6090e0',
+    price:'$379', colFeat:'Deep navy aniline dye — deepens beautifully with age',
+    desc:'Crafted from Argentine full-grain cowhide dyed to a deep midnight navy. A color that absorbs light and exudes quiet, uncompromising confidence.',
+    title:'Midnight', titleEm:'Biker',
+    imgs: {
+      front:  {url:'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=900&q=85&fit=crop', f:'hue-rotate(185deg) saturate(1.2) brightness(0.85)'},
+      'side-left':  {url:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900&q=85&fit=crop', f:'hue-rotate(185deg) saturate(1.2) brightness(0.85)'},
+      'side-right': {url:'https://images.unsplash.com/photo-1548923756-a5e5e35dc960?w=900&q=85&fit=crop', f:'hue-rotate(185deg) saturate(1.2) brightness(0.85)'},
+      back:   {url:'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=900&q=85&fit=crop', f:'hue-rotate(185deg) saturate(1.2) brightness(0.8)'},
+      detail: {url:'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=900&q=85&fit=crop', f:'hue-rotate(185deg) saturate(1.1) brightness(0.9)'}
+    }
+  },
+  maroon: {
+    label:'Maroon', hex:'#e05070',
+    price:'$419', colFeat:'Deep maroon aniline dye — passionate, bold, timeless',
+    desc:'Deep blood maroon — a daring, passionate hue. Every inch is hand-stitched for an artisanal feel you will never find off a shelf.',
+    title:'Crimson', titleEm:'Rebel',
+    imgs: {
+      front:  {url:'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=900&q=85&fit=crop', f:'saturate(1.3) hue-rotate(-30deg) brightness(0.82)'},
+      'side-left':  {url:'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=900&q=85&fit=crop', f:'saturate(1.4) hue-rotate(-30deg) brightness(0.8)'},
+      'side-right': {url:'https://images.unsplash.com/photo-1548923756-a5e5e35dc960?w=900&q=85&fit=crop', f:'saturate(1.3) hue-rotate(-30deg) brightness(0.8)'},
+      back:   {url:'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=900&q=85&fit=crop', f:'saturate(1.3) hue-rotate(-30deg) brightness(0.78)'},
+      detail: {url:'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=900&q=85&fit=crop', f:'saturate(1.2) hue-rotate(-25deg) brightness(0.85)'}
+    }
+  },
+  blue:   {
+    label:'Royal Blue', hex:'#5070e0',
+    price:'$399', colFeat:'Royal blue aniline dye — commanding and rich',
+    desc:'Royal blue — commanding yet refined. Aniline dyed to a rich cobalt that deepens beautifully with age and wear.',
+    title:'The', titleEm:'Sovereign',
+    imgs: {
+      front:  {url:'https://images.unsplash.com/photo-1548923756-a5e5e35dc960?w=900&q=85&fit=crop', f:'hue-rotate(200deg) saturate(1.4) brightness(0.78)'},
+      'side-left':  {url:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900&q=85&fit=crop', f:'hue-rotate(200deg) saturate(1.4) brightness(0.78)'},
+      'side-right': {url:'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=900&q=85&fit=crop', f:'hue-rotate(200deg) saturate(1.3) brightness(0.78)'},
+      back:   {url:'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=900&q=85&fit=crop', f:'hue-rotate(200deg) saturate(1.4) brightness(0.75)'},
+      detail: {url:'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=900&q=85&fit=crop', f:'hue-rotate(200deg) saturate(1.3) brightness(0.85)'}
+    }
+  },
+  black:  {
+    label:'Classic Black', hex:'#b0b0b0',
+    price:'$349', colFeat:'Pure black aniline dye — the definitive leather jacket',
+    desc:'Pure, uncompromising black. The jacket that goes with everything and never goes out of style. A wardrobe cornerstone.',
+    title:'The', titleEm:'Void',
+    imgs: {
+      front:  {url:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=900&q=85&fit=crop', f:'grayscale(0.85) brightness(0.72) contrast(1.1)'},
+      'side-left':  {url:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900&q=85&fit=crop', f:'grayscale(0.9) brightness(0.7) contrast(1.1)'},
+      'side-right': {url:'https://images.unsplash.com/photo-1548923756-a5e5e35dc960?w=900&q=85&fit=crop', f:'grayscale(0.9) brightness(0.7) contrast(1.1)'},
+      back:   {url:'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=900&q=85&fit=crop', f:'grayscale(0.9) brightness(0.68) contrast(1.1)'},
+      detail: {url:'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=900&q=85&fit=crop', f:'grayscale(0.8) brightness(0.75) contrast(1.1)'}
+    }
+  },
+  brown:  {
+    label:'Tobacco Brown', hex:'#c07030',
+    price:'$329', colFeat:'Warm tobacco brown — the most classic leather tone',
+    desc:'Warm tobacco brown — the most classic leather color. Rich, earthy, deeply satisfying. Every crease tells a story. The jacket you will pass down.',
+    title:'Heritage', titleEm:'Rider',
+    imgs: {
+      front:  {url:'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=900&q=85&fit=crop', f:'sepia(0.5) saturate(1.4) hue-rotate(5deg) brightness(0.88)'},
+      'side-left':  {url:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900&q=85&fit=crop', f:'sepia(0.5) saturate(1.4) hue-rotate(5deg) brightness(0.88)'},
+      'side-right': {url:'https://images.unsplash.com/photo-1548923756-a5e5e35dc960?w=900&q=85&fit=crop', f:'sepia(0.55) saturate(1.4) hue-rotate(5deg) brightness(0.85)'},
+      back:   {url:'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=900&q=85&fit=crop', f:'sepia(0.6) saturate(1.4) hue-rotate(5deg) brightness(0.85)'},
+      detail: {url:'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=900&q=85&fit=crop', f:'sepia(0.5) saturate(1.4) brightness(0.88)'}
+    }
+  }
+};
+
+let curColor = 'navy';
+let curView  = 'front';
+
+function loadDetail(color) {
+  curColor = color;
+  const d = JD[color];
+  const viewData = d.imgs[curView] || d.imgs.front;
+  document.getElementById('detailImg').src = viewData.url;
+  document.getElementById('detailImg').style.filter = viewData.f;
+  document.getElementById('d-eyebrow').textContent = 'Featured — ' + d.label;
+  document.getElementById('d-title').innerHTML = d.title + ' <em style="color:'+d.hex+';font-style:italic">'+d.titleEm+'</em>';
+  document.getElementById('d-desc').textContent = d.desc;
+  document.getElementById('d-price').textContent = d.price;
+  document.getElementById('d-color-feat').textContent = d.colFeat;
+  document.getElementById('featured').scrollIntoView({behavior:'smooth'});
+}
+
+function setDetailView(view, btn) {
+  curView = view;
+  const viewData = JD[curColor].imgs[view] || JD[curColor].imgs.front;
+  const img = document.getElementById('detailImg');
+  img.style.opacity = '0';
+  img.style.transform = 'scale(1.02)';
+  setTimeout(() => {
+    img.src = viewData.url;
+    img.style.filter = viewData.f;
+    img.style.opacity = '1';
+    img.style.transform = '';
+  }, 200);
+  document.querySelectorAll('.dvt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+function doFilter(color, btn) {
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.pcard').forEach(card=>{
+    if(color==='all' || card.dataset.color===color) {
+      card.style.opacity='1'; card.style.transform='';
+    } else {
+      card.style.opacity='0.2'; card.style.transform='scale(0.97)';
+    }
+  });
+}
+
+function tabSwitch(e, id) {
+  e.stopPropagation();
+  e.target.closest('.pview-row').querySelectorAll('.pvbtn').forEach(b=>b.classList.remove('on'));
+  e.target.classList.add('on');
+}
+
+// ── Add smooth transition to detail img
+document.getElementById('detailImg').style.transition = 'opacity .25s ease, transform .3s ease';
+
+// ── Intersection Observer reveal
+const obs = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
